@@ -1,6 +1,7 @@
 import "server-only"
 import { generateText, NoObjectGeneratedError, Output } from "ai"
 import { model } from "@/lib/ai/models"
+import { cleanItem, cleanItems } from "@/lib/ai/clean-text"
 import { SYSTEM, fence } from "@/lib/ai/prompts"
 import {
   behavioralSetSchema,
@@ -56,7 +57,16 @@ export async function analyzeJob(input: {
     maxOutputTokens: 3000,
     maxRetries: MAX_RETRIES,
   }))
-  return { ...output, overallMatch: Math.round(output.overallMatch) }
+  return {
+    ...output,
+    overallMatch: Math.round(output.overallMatch),
+    summary: cleanItem(output.summary),
+    matchingSkills: cleanItems(output.matchingSkills),
+    missingSkills: cleanItems(output.missingSkills),
+    matchingExperience: cleanItems(output.matchingExperience),
+    missingExperience: cleanItems(output.missingExperience),
+    suggestedChanges: cleanItems(output.suggestedChanges),
+  }
 }
 
 export async function generateBehavioralQuestions(input: { jobTitle: string; resumeText: string }) {

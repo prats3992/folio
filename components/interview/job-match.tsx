@@ -13,12 +13,14 @@ import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { runJobAnalysis } from "@/lib/actions/tools"
+import { cleanItem, cleanItems } from "@/lib/ai/clean-text"
 import type { JobAnalysisResult } from "@/lib/ai/schemas"
 import { cn } from "@/lib/utils"
 
 export type JobAnalysisItem = { id: string; jobTitle: string; createdAt: string; result: JobAnalysisResult }
 
 function List({ title, items, icon: Icon, tone }: { title: string; items: string[]; icon: typeof CheckCircle2; tone: string }) {
+  items = cleanItems(items)
   if (!items.length) return null
   return (
     <div>
@@ -46,13 +48,13 @@ export function JobMatchResult({ item }: { item: JobAnalysisItem }) {
           <span className={cn("text-3xl font-bold tabular-nums", tone)}>{r.overallMatch}%</span>
         </CardTitle>
         <Progress value={r.overallMatch} />
-        <CardDescription className="pt-2">{r.summary}</CardDescription>
+        <CardDescription className="pt-2">{cleanItem(r.summary)}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6 md:grid-cols-2">
         <div className="space-y-3">
           <h4 className="text-sm font-medium">Matching skills</h4>
           <div className="flex flex-wrap gap-1.5">
-            {r.matchingSkills.map((s) => (
+            {cleanItems(r.matchingSkills).map((s) => (
               <Badge key={s} variant="secondary" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                 {s}
               </Badge>
@@ -60,7 +62,7 @@ export function JobMatchResult({ item }: { item: JobAnalysisItem }) {
           </div>
           <h4 className="pt-2 text-sm font-medium">Missing skills</h4>
           <div className="flex flex-wrap gap-1.5">
-            {r.missingSkills.map((s) => (
+            {cleanItems(r.missingSkills).map((s) => (
               <Badge key={s} variant="secondary" className="bg-red-500/10 text-red-700 dark:text-red-400">
                 {s}
               </Badge>

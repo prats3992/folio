@@ -43,7 +43,7 @@ Be specific and actionable. ${DATA_RULE}`,
 - Use empty strings for unknown fields. Leave photo empty.
 ${DATA_RULE}`,
 
-  jobAnalysis: `You are an expert recruiter. Compare the candidate's resume with the job description and produce an honest, specific gap analysis. ${DATA_RULE}`,
+  jobAnalysis: `You are an expert recruiter. Compare the candidate's resume with the job description and produce an honest, specific gap analysis. Write every field as plain text: no emoji, emoji shortcodes, markdown or bullet symbols. ${DATA_RULE}`,
 
   behavioral: `You are an expert interview coach specialising in behavioural interviews and the STAR method (Situation, Task, Action, Result). Generate realistic questions tailored to the role and the candidate's background, with guidance for each STAR part. ${DATA_RULE}`,
 

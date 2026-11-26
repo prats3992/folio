@@ -3,25 +3,27 @@ import { createOpenRouter } from "@openrouter/ai-sdk-provider"
 
 // Free OpenRouter models, picked per task. Each slot is primary + fallbacks; OpenRouter tries them
 // in order when one is down or rate-limited. Override any slot with a comma-separated env var,
-// e.g. AI_MODELS_STRUCTURED="google/gemma-4-31b-it:free,nvidia/nemotron-3-super-120b-a12b:free".
+// e.g. AI_MODELS_STRUCTURED="google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free".
+// Free model IDs come and go: check https://openrouter.ai/api/v1/models (ids ending in ":free").
+// Last checked 26 Nov 2026: nemotron-3-super-120b and cohere/north-mini-code had been removed.
 const DEFAULT_SLOTS = {
   // strict JSON: resume parsing, job matching, STAR sets, DSA generation (fastest accurate extractor)
   structured: [
-    "nvidia/nemotron-3-super-120b-a12b:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
     "google/gemma-4-31b-it:free",
   ],
   // long-form conversation: chat, mock interviews, resume reviews (strongest writer)
   chat: [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "nvidia/nemotron-3-super-120b-a12b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
     "google/gemma-4-31b-it:free",
   ],
   // grading code
   code: [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "nvidia/nemotron-3-super-120b-a12b:free",
-    "cohere/north-mini-code:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "google/gemma-4-31b-it:free",
   ],
 } as const
 
